@@ -12,7 +12,6 @@ import { configs as tsConfigs } from "typescript-eslint";
 import { maxCyclomaticComplexity } from "./tooling/lint/cyclomatic-cap.mjs";
 import standards from "./tooling/lint/plugin.mjs";
 
-
 const eslintConfig = defineConfig([
 	js.configs.recommended,
 	...tsConfigs.strictTypeChecked.map((config) => ({ ...config, files: ["**/*.{ts,tsx,mts,cts}"] })),
@@ -44,6 +43,7 @@ const eslintConfig = defineConfig([
 		rules: {
 			"standards/no-react-effects": "error",
 			"standards/no-convex-any": "error",
+			"standards/no-next-public-env": "error",
 			"standards/no-result-bags": "error",
 			"standards/no-prose-dashes": "error",
 			"standards/throw-new-error": "error",
@@ -319,8 +319,94 @@ const eslintConfig = defineConfig([
 		files: ["src/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
 		rules: {
 			"standards/no-hardcoded-ui-text": "error",
+			"standards/no-react-view-transition": "error",
 			"unicorn/filename-case": ["error", { case: "kebabCase" }],
 			"standards/single-main-export": "error",
+		},
+	},
+	{
+		files: [
+			"src/features/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+			"src/components/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+			"src/pages/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+		],
+		rules: {
+			"import/no-restricted-paths": [
+				"error",
+				{
+					zones: [
+						{ target: "./src/features", from: "./convex", message: "Features must call service public APIs instead of importing convex/ directly." },
+						{ target: "./src/components", from: "./convex", message: "Components must call service public APIs instead of importing convex/ directly." },
+						{ target: "./src/pages", from: "./convex", message: "Pages must call service public APIs instead of importing convex/ directly." },
+						{ target: "./src/features", from: "./confect", message: "Features must call service public APIs instead of importing confect/ directly." },
+						{ target: "./src/components", from: "./confect", message: "Components must call service public APIs instead of importing confect/ directly." },
+						{ target: "./src/pages", from: "./confect", message: "Pages must call service public APIs instead of importing confect/ directly." },
+						{ target: "./src/features", from: "./src/services/*/adapters", message: "Features must call service public APIs instead of importing adapters directly." },
+						{ target: "./src/components", from: "./src/services/*/adapters", message: "Components must call service public APIs instead of importing adapters directly." },
+						{ target: "./src/pages", from: "./src/services/*/adapters", message: "Pages must call service public APIs instead of importing adapters directly." },
+						{ target: "./src/features", from: "./src/services/auth/auth-client.ts", message: "Features must use src/services/auth/auth-service instead of private auth-client internals." },
+						{ target: "./src/components", from: "./src/services/auth/auth-client.ts", message: "Components must use src/services/auth/auth-service instead of private auth-client internals." },
+						{ target: "./src/pages", from: "./src/services/auth/auth-client.ts", message: "Pages must use src/services/auth/auth-service instead of private auth-client internals." },
+						{ target: "./src/features", from: "./src/services/auth/auth-server.server.ts", message: "Features must use src/services/auth/auth-service instead of private auth-server internals." },
+						{ target: "./src/components", from: "./src/services/auth/auth-server.server.ts", message: "Components must use src/services/auth/auth-service instead of private auth-server internals." },
+						{ target: "./src/pages", from: "./src/services/auth/auth-server.server.ts", message: "Pages must use src/services/auth/auth-service instead of private auth-server internals." },
+						{ target: "./src/features", from: "./src/services/auth/better-auth.ts", message: "Features must use src/services/auth/auth-service instead of private better-auth internals." },
+						{ target: "./src/components", from: "./src/services/auth/better-auth.ts", message: "Components must use src/services/auth/auth-service instead of private better-auth internals." },
+						{ target: "./src/pages", from: "./src/services/auth/better-auth.ts", message: "Pages must use src/services/auth/auth-service instead of private better-auth internals." },
+					],
+				},
+			],
+			"no-restricted-imports": [
+				"error",
+				{
+					paths: [
+						{
+							name: "better-auth",
+							message: "Product UI must use src/services/auth instead of importing better-auth directly.",
+						},
+						{
+							name: "convex",
+							message: "Product UI must use service public APIs instead of importing convex directly.",
+						},
+						{
+							name: "convex/react",
+							message: "Product UI must use service public APIs instead of importing convex/react directly.",
+						},
+						{
+							name: "@confect/react",
+							message: "Product UI must use service public APIs instead of importing @confect/react directly.",
+						},
+					],
+					patterns: [
+						{
+							group: ["better-auth/*", "@convex-dev/better-auth", "@convex-dev/better-auth/*"],
+							message: "Product UI must use src/services/auth instead of importing better-auth directly.",
+						},
+						{
+							group: ["convex/*", "**/convex/**"],
+							message: "Product UI must use service public APIs instead of importing convex/ directly.",
+						},
+						{
+							group: ["confect/*", "**/confect/**", "@confect/react/*"],
+							message: "Product UI must use service public APIs instead of importing confect/ directly.",
+						},
+						{
+							group: [
+								"@/services/*/adapters/*",
+								"@/services/*/adapters/**",
+								"**/services/*/adapters/**",
+								"@/services/auth/auth-client",
+								"**/services/auth/auth-client",
+								"@/services/auth/auth-server.server",
+								"**/services/auth/auth-server.server",
+								"@/services/auth/better-auth",
+								"**/services/auth/better-auth",
+							],
+							message: "Product UI must use service public APIs instead of importing private service internals directly.",
+						},
+					],
+				},
+			],
 		},
 	},
 	{
