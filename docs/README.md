@@ -1,6 +1,7 @@
 # Parts documentation
 
-- [importing.md](importing.md): what an agent brings into a destination and how it finishes the integration.
-- [sources.md](sources.md): source revision, extracted contracts, adaptations, and limits.
+- [importing.md](importing.md): selecting, merging, adapting, and verifying Parts in a destination.
+- [sources.md](sources.md): upstream provenance, adaptations, and current limits.
+- [base/docs/design.md](../base/docs/design.md): canonical product UI and UX rules.
 
-The project documentation template lives in [../base/docs/](../base/docs/README.md). Plain Markdown verification templates live outside `docs/`, under [../base/verifications/](../base/verifications/README.md).
+Project documentation templates live in [../base/docs/](../base/docs/README.md). Verification templates live in [../base/verifications/](../base/verifications/README.md).

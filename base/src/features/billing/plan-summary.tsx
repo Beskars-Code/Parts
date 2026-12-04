@@ -3,13 +3,10 @@ import { useTranslations } from "use-intl";
 import { PlanDetails } from "./plan-details";
 import { RequestError } from "../../components/feedback/request-error";
 
-import type { NotAuthenticated } from "../../../services/auth/access";
-import type { PlanSummary as Plan } from "../../../services/billing/service";
-import type { TransportError } from "../../../services/errors/transport-error";
-import type { QueryResult } from "@confect/react";
+import type { ApplicationSnapshot } from "../../services/application/application-store";
 
 export function PlanSummary({ plan, retry, showRetry }: {
-	readonly plan: QueryResult.QueryResult<Plan, NotAuthenticated | TransportError>;
+	readonly plan: ApplicationSnapshot["plan"];
 	readonly retry: () => void;
 	readonly showRetry: boolean;
 }) {
