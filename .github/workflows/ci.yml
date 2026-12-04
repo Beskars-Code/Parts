@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install base dependencies
+        working-directory: base
+        run: bun install --no-save
+
+      - name: Structure lint (repo root)
+        run: bun base/tooling/lint/structure/check.mjs --template-root
+
+      - name: Structure lint (base)
+        working-directory: base
+        run: bun run lint:structure
+
+      - name: i18n check
+        working-directory: base
+        run: bun run lint:i18n
+
+      - name: ESLint (tooling, scripts, and product UI)
+        working-directory: base
+        run: |
+          trap 'rm -f src/routeTree.gen.ts' EXIT
+          bun -e '
+            import { createRequire } from "node:module";
+            const startReq = createRequire(import.meta.resolve("@tanstack/react-start"));
+            const pluginReq = createRequire(startReq.resolve("@tanstack/router-plugin"));
+            const { Generator, getConfig } = await import(pluginReq.resolve("@tanstack/router-generator"));
+            const config = getConfig({ routesDirectory: "./src/routes", generatedRouteTree: "./src/routeTree.gen.ts" }, process.cwd());
+            const generator = new Generator({ config, root: process.cwd() });
+            await generator.run();
+          '
+          bun run lint:eslint -- eslint.config.mjs tooling/lint/plugin.mjs tooling/lint/rules/react/no-react-view-transition.mjs tooling/lint/rules/source/no-next-public-env.mjs tooling/lint/structure/check.mjs tooling/lint/structure/rules.mjs tooling/lint/structure/scan.mjs scripts/init-rename.mjs src/features src/components src/pages src/routes src/router.tsx tests/tooling tests/scripts tests/support/temp-fixture.ts
+
+      - name: Vitest
+        working-directory: base
+        run: bun run test
+
+      - name: Dry-run init:rename
+        working-directory: base
+        run: bun run init:rename ci-sample-app --dry-run
+
+      - name: Check zero em/en dashes in markdown and code
+        run: |
+          bun -e '
+            import { readFileSync, readdirSync } from "node:fs";
+            import path from "node:path";
+            const dashPattern = /[\u2013\u2014\u2015]/u;
+            const excluded = new Set([".git", "node_modules", ".output", ".tanstack", "dist"]);
+            const exts = new Set([".md", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".json", ".yml", ".yaml"]);
+            const hits = [];
+            function walk(dir) {
+              for (const entry of readdirSync(dir, { withFileTypes: true })) {
+                if (excluded.has(entry.name)) continue;
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else if (exts.has(path.extname(entry.name))) {
+                  const content = readFileSync(full, "utf8");
+                  if (dashPattern.test(content)) hits.push(full);
+                }
+              }
+            }
+            walk(".");
+            if (hits.length > 0) {
+              console.error("Found forbidden em/en dashes in:", hits);
+              process.exit(1);
+            }
+            console.log("Zero em/en dashes found.");
+          '

@@ -1,6 +1,7 @@
 import lintStructure from "./scan.mjs";
 
-const diagnostics = lintStructure(process.cwd());
+const isTemplateRoot = process.argv.slice(2).includes("--template-root");
+const diagnostics = lintStructure(process.cwd(), { templateRoot: isTemplateRoot });
 for (const diagnostic of diagnostics) {
 	process.stderr.write(`${diagnostic}\n`);
 }

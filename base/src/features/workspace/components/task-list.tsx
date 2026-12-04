@@ -3,11 +3,11 @@ import { useTranslations } from "use-intl";
 import { TaskRow } from "./task-row";
 import { RequestError } from "../../../components/feedback/request-error";
 
-import type { TodoError, Task } from "../../../../services/todos/service";
-import type { QueryResult } from "@confect/react";
+import type { Task } from "../../../../services/todos/service";
+import type { ApplicationSnapshot } from "../../../services/application/application-store";
 
 export function TaskList({ tasks, rows, retry, showRetry }: {
-	readonly tasks: QueryResult.QueryResult<readonly Task[], TodoError>;
+	readonly tasks: ApplicationSnapshot["tasks"];
 	readonly rows: readonly Task[] | null;
 	readonly retry: () => void;
 	readonly showRetry: boolean;
