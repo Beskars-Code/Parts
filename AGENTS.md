@@ -1,17 +1,11 @@
 # Working in Parts
 
-Parts contains templates and optional modules for other repositories. It does not need a running application. Read [README.md](README.md) and the selected module's README before changing or importing it.
+Parts is a catalog of templates and optional modules for other repositories, not a runnable app. Read [README.md](README.md) and each selected module's README before editing or importing.
 
-- `base/` is copied into a destination root; it is not a workspace application.
-- `plugins/<name>/` owns its source, package fragment, patches, and integration instructions.
-- `reference/` inside a plugin is source evidence that still requires adaptation. Never copy it wholesale as a finished integration.
-- Preserve the user's stack and strict rules. The cyclomatic cap is 6 in both linters.
-- Keep handwritten code files at most 1,000 physical lines and folders at most 8 direct handwritten code files. Split by responsibility and concern, update imports, and exclude generated files. Run `node base/tooling/lint/structure/check.mjs` from Parts to check its templates and modules.
-- Keep maintained app verification guides as plain Markdown in `verifications/`, outside `docs/`. Keep local run evidence in the separate `.verifications/` directory.
-- Keep translation catalogs in nested `locales/<locale>/<route-owner>/` folders. English is the base locale; French is opt-in. Enforce the 100-line/8 KiB file and 16 KiB route-scope budgets, and keep runtime catalog imports server-only.
-- Keep accepted automated cases under route and source-owner folders in `tests/`. The template provides runner setup and placement guides, not product tests.
-- Never copy generated files, credentials, Apollo product data, or lockfiles from a different application.
-- Import module dependencies and their matching patches together. Regenerate destination schemas and function references.
-- Report which pieces are implemented templates, integration references, or still planned. Verify the imported behavior in the destination before calling it complete.
-
-Existing Gabriel skill instructions still apply. These are Parts-specific additions.
+- Copy `base/` into a destination root; never create a destination app inside Parts.
+- `plugins/<name>/` owns its source, package fragment, patches, and integration steps; `reference/` inside a plugin is adaptation evidence only, never copy it wholesale.
+- Never copy generated files, credentials, Apollo product data, or lockfiles from another application.
+- Import module dependencies and their matching patches together, then regenerate destination schemas and references.
+- Run `node base/tooling/lint/structure/check.mjs --template-root` from the Parts root to verify template hygiene and structure rules; run `bun run check` inside `base/` or a destination.
+- Keep verification runbooks in `verifications/` (local evidence in `.verifications/`), and keep accepted tests mirroring their owners under `tests/`.
+- Report what is implemented, what is an adaptation reference, and what is still planned. Verify imported behavior in the destination before calling it complete.

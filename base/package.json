@@ -25,6 +25,7 @@
                     "test:watch":  "vitest",
                     "check":  "bun run lint \u0026\u0026 bun run typecheck \u0026\u0026 bun run knip",
                     "agent:login":  "bun scripts/development/agent-login.mjs",
+                    "init:rename":  "bun scripts/init-rename.mjs",
                     "codegen:confect":  "bun --no-env-file scripts/development/confect.mjs codegen",
                     "lint:confect":  "bun tooling/lint/run.mjs --confect",
                     "codegen:auth":  "bun --no-env-file scripts/development/generate-auth-schema.mjs",
