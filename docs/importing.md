@@ -11,6 +11,7 @@ Inspect the destination first. Read [base/README.md](../base/README.md) and each
 - Run `bun run init:rename <new-package-name>` to rename `package.json` and all Effect service identifier prefixes together (see [base/docs/services.md](../base/docs/services.md#rename-the-destination)).
 - Keep `reference/` directories out of the destination until their product dependencies are replaced. Never copy generated code, Apollo product data, credentials, or another app's lockfile.
 - Add [French](../plugins/locales/fr/README.md) or [Convex testing](../plugins/testing/convex/README.md) only when requested.
+- Treat [DitherCN styling](../ui/dithercn/README.md) as an optional upstream integration reference (not bundled): when selected, follow its shadcn prerequisites, install only needed items, and adapt to theme and structure rules.
 
 ## 3. Connect and verify
 

@@ -26,7 +26,7 @@ Do not commit, push, publish, or deploy unless I explicitly ask.
 | [plugins/auth/](plugins/auth/README.md) | Better Auth/Confect integration, roles/permissions middleware, and guarded dev agent login |
 | [plugins/stripe/](plugins/stripe/README.md) | Code-owned Stripe catalog scripts, Convex mirrors, and billing adaptation references |
 | [plugins/locales/fr/](plugins/locales/fr/README.md) | Opt-in French catalog and language switcher (`en` stays default) |
-| [ui/](ui/README.md) | Copyable UI parts, starting with [cookie-banner](ui/cookie-banner/README.md) |
+| [ui/](ui/README.md) | Copyable UI parts ([cookie-banner](ui/cookie-banner/README.md)) and optional [DitherCN](ui/dithercn/README.md) styling reference |
 | [base/src-tauri/](base/src-tauri/README.md) | Optional Tauri 2 hosted-app shell template and dependency fragment |
 | [plugins/deployment-vercel/](plugins/deployment-vercel/README.md) | Optional Vercel SSR adapter (Nitro + Node 24) and explicit deploy wrapper |
 | [plugins/deployment-cloudflare/](plugins/deployment-cloudflare/README.md) | Optional Cloudflare Workers SSR adapter and secret-bundling deploy wrapper |

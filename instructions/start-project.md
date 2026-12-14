@@ -71,6 +71,8 @@ Reply like: 1a 2a 3a 4a 5a 6a 7a
 
 Ask dependent follow-ups only when selected (Stripe plans, Tauri platforms/server URL, consent owner). WorkOS, OpenRouter, and shadcn are separate implementation work, not ready modules. Propose specific backend test cases before adopting [plugins/testing/convex/](../plugins/testing/convex/README.md).
 
+When a visual direction is requested, offer [DitherCN styling](../ui/dithercn/README.md) (optional upstream reference requiring shadcn setup and source adaptation, not bundled in `base/`).
+
 When choices settle, post a `Locked in (tell me if this is wrong)` summary (destination/name, new vs merge, first screen, dev mode, included/excluded parts, agent access, private setup, completion checks) and proceed.
 
 ## 3. Create or merge the base
@@ -100,6 +102,7 @@ For a full-base destination:
 | Tauri | Follow [base/src-tauri/](../base/src-tauri/README.md); merge fragment, supply icons, keep hosted-server dependency explicit |
 | Vercel / Cloudflare | Follow [deployment-vercel](../plugins/deployment-vercel/README.md) or [deployment-cloudflare](../plugins/deployment-cloudflare/README.md) |
 | Cookie banner | Follow [ui/cookie-banner/](../ui/cookie-banner/README.md); keep policy links blank and wire real consent/analytics owner |
+| DitherCN styling | Follow [ui/dithercn/](../ui/dithercn/README.md); configure shadcn if needed, install selected upstream items, and adapt to theme and structure rules |
 
 Merge each module's `package.fragment.json`, `patches/`, and real Knip entries. Keep `reference/` code out of the app until adapted.
 
